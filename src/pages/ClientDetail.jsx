@@ -472,6 +472,10 @@ export default function ClientDetail() {
 
   // ---- PRE KYC - d flow: Digilocker flow | PDF | Esign flow ----
   const isPreKycD = client?.kyc_type === 'PRE KYC - d';
+  // The Digilocker | PDF | Esign steps open only once the client has reached the eSign stage
+  // (yet to esign / awaiting-esign) or signed (esigned).
+  const showPreKycDSteps = isPreKycD
+    && (waitingForEsign || String(client?.current_stage || '').trim().toLowerCase() === 'esigned');
   const [dlState, setDlState] = useState(null); // { requestId, url, emailedTo? } - last DigiLocker request
 
   useEffect(() => {
@@ -750,7 +754,7 @@ export default function ClientDetail() {
             </div>
           </div>
 
-          {isPreKycD && (
+          {showPreKycDSteps && (
             <div className="flow-steps">
               <div className="flow-step">
                 <div className="flow-step-head">
